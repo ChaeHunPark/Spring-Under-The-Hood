@@ -5,21 +5,21 @@
 ---
 
 ## 🎯 프로젝트 철학
-1. **No Spring Boot Dependency**: 초기 단계에서는 스프링 라이브러리를 일절 사용하지 않고 `Pure Java`로 로직을 구현합니다.
+1. **No Spring Boot Dependency**: 초기 단계에서는 스프링 라이브러리를 일절 사용하지 않고 `Pure Java`로 모든 로직을 구현합니다.
 2. **Mechanism Proof**: 구현된 기능이 실제 스프링의 동작 방식과 일치함을 `JUnit5` 테스트 코드로 증명합니다.
-3. **Deep Dive over Surface**: 단순 사용법이 아닌, 프레임워크 설계자의 시각에서 "왜 이렇게 설계했는가?"에 답합니다.
+3. **Deep Dive over Surface**: 단순한 사용법 습득이 아닌, 프레임워크 설계자의 시각에서 "왜 이렇게 설계했는가?"에 대한 기술적 근거를 찾습니다.
 
 ---
 
 ## 🗺️ 엔지니어링 로드맵 (Full-Stack Backend Core)
 
-### 🟢 Phase 1. IoC/DI Container (객체 관리의 본질)
-- [ ] **Custom Annotation**: `@Service`, `@Repository`, `@Autowired` 직접 정의
-- [ ] **Component Scan**: Reflection API를 이용한 패키지 내 클래스 동적 탐색 및 인벤토리 구축
-- [ ] **Dependency Injection**: 생성자 주입 및 필드 주입 메커니즘 구현 (순환 참조 방어 전략 포함)
-- [ ] **Bean Lifecycle**: 빈 생성-의존성 주입-초기화(`@PostConstruct`) 과정의 생명주기 관리
+### 🟢 Phase 1. IoC/DI Container (객체 관리의 본질) - ✅ 완료
+- [x] **Custom Annotation**: `@Service`, `@Autowired` 직접 정의 및 런타임 메타데이터 활용
+- [x] **Component Scan**: `ClassLoader`와 리플렉션을 이용한 패키지 내 클래스 동적 탐색 및 빈 등록
+- [x] **Dependency Injection**: 필드 리플렉션(`setAccessible`)을 이용한 의존성 자동 주입 메커니즘 구현
+- [x] **Singleton Registry**: `Map` 기반의 객체 저장소를 통한 싱글톤 생명주기 관리 및 빈 조회 구현
 
-### 🟡 Phase 2. AOP & Proxy (횡단 관심사 분리)
+### 🟡 Phase 2. AOP & Proxy (횡단 관심사 분리) - 📅 예정
 - [ ] **Dynamic Proxy**: `JDK Dynamic Proxy`를 활용한 인터페이스 기반 부가 기능 주입
 - [ ] **Bytecode Manipulation**: `CGLIB` 라이브러리 원리 파악 및 클래스 기반 프록시 생성
 - [ ] **Declarative Transaction**: `@Transactional`을 인식하여 Connection 관리 및 커밋/롤백 자동화 구현
@@ -27,7 +27,7 @@
 ### 🟠 Phase 3. Mini-JPA (데이터 패러다임 불일치 해결)
 - [ ] **Persistence Context**: `Map` 기반 1차 캐시 및 엔티티 매니저 구현
 - [ ] **Dirty Checking**: 스냅샷 비교를 통한 변경 감지 및 자동 업데이트 SQL 생성
-- [ ] **Write-behind**: 트랜잭션 커밋 시점에 쿼리를 모아 쏘는 쓰기 지연 저장소 구현
+- [ ] **Write-behind**: 트랜잭션 커밋 시점에 쿼리를 모아 실행하는 쓰기 지연 저장소 구현
 
 ### 🔴 Phase 4. Security & Auth (보안 아키텍처 설계)
 - [ ] **Filter Chain**: 서블릿 필터를 활용한 순차적 보안 검증 프로세스 설계
@@ -42,21 +42,14 @@
 
 ## 🧪 기술 증명 기록 (Proof of Concept)
 *각 단계별 구현 코드와 상세한 분석 내용은 아래 링크에서 확인할 수 있습니다.*
-* [Phase 1: 리플렉션으로 만든 DI 컨테이너와 스프링의 차이점 분석](./docs/phase1.md)
-* [Phase 2: 프록시 내부 호출 시 AOP가 적용되지 않는 이유 코드로 증명하기](./docs/phase2.md)
+* [Phase 1: 리플렉션으로 만든 DI 컨테이너 상세 리뷰](./docs/phase1.md)
+* [Phase 2: 프록시 내부 호출 시 AOP가 적용되지 않는 이유 코드로 증명하기 (준비 중)]
 
 ---
 
 ## 🛠 Tech Stack
-- **Language**: Java 17+
+- **Language**: Java 17
 - **Build Tool**: Gradle
 - **Test**: JUnit 5, AssertJ
 - **Database**: H2 (In-memory), MySQL
 - **NoSQL**: Redis
-
----
-
-## 💡 시작하기
-1. 이 레포지토리를 클론합니다.
-2. `src/test/java`에 있는 각 단계별 '증명 테스트'를 실행해 봅니다.
-3. 직접 구현한 컨테이너를 통해 프레임워크 없이 구동되는 로직을 확인하세요.
